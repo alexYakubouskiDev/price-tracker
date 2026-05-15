@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 
 import { ProductService } from './product.service';
 
@@ -14,5 +14,15 @@ export class ProductController {
   @Post()
   create(@Body() body: { name: string; url: string }) {
     return this.productService.create(body);
+  }
+
+  @Get(':id/prices')
+  findPrices(@Param('id') id: string) {
+    return this.productService.findPrices(Number(id));
+  }
+
+  @Get(':id/last-price')
+  getLastPrice(@Param('id') id: string) {
+    return this.productService.getLastPrice(Number(id));
   }
 }
